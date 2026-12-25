@@ -993,6 +993,72 @@
     return null;
   };
 
+  // 只自动翻译 /extensions 市场卡片的描述，不碰名称、用户内容、聊天或 AI 回复。
+  // 这些描述来自 GitHub 市场目录且会随版本变化；Google 翻译响应按原文缓存在 localStorage。
+  const autoTranslatePending = new WeakSet();
+  const autoTranslateAttempted = new WeakSet();
+  const autoTranslateCacheKey = 'copilot-zh-market-translation-v1';
+  const isMarketDescription = (el) => el?.nodeType === 1 && el.tagName === 'P' &&
+    el.matches('li p.line-clamp-3') && location.pathname === '/extensions';
+  const readAutoTranslateCache = () => {
+    try { return JSON.parse(localStorage.getItem(autoTranslateCacheKey) || '{}'); }
+    catch { return {}; }
+  };
+  const saveAutoTranslateCache = (cache) => {
+    try { localStorage.setItem(autoTranslateCacheKey, JSON.stringify(cache)); } catch {}
+  };
+  const requestMarketTranslation = async (text) => {
+    const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q=' + encodeURIComponent(text);
+    const response = await fetch(url, { method: 'GET', credentials: 'omit', signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error('translate HTTP ' + response.status);
+    const data = await response.json();
+    const translated = Array.isArray(data?.[0]) ? data[0].map(x => x?.[0] || '').join('') : '';
+    if (!translated || translated === text) throw new Error('empty translation');
+    return translated;
+  };
+  const autoTranslateMarketDescription = async (node) => {
+    const el = node?.parentElement;
+    const original = normalize(node?.nodeValue || '');
+    if (!isMarketDescription(el) || !node || node.nodeType !== 3 || original.length < 30 ||
+        !/[A-Za-z]{3,}/.test(original) || /[\u4e00-\u9fff]/.test(original) ||
+        autoTranslatePending.has(node) || autoTranslateAttempted.has(node)) return;
+    autoTranslatePending.add(node);
+    autoTranslateAttempted.add(node);
+    const cache = readAutoTranslateCache();
+    try {
+      const translated = cache[original] || await requestMarketTranslation(original);
+      if (!cache[original]) {
+        cache[original] = translated;
+        saveAutoTranslateCache(cache);
+      }
+      // 只改卡片里的英文描述文本节点，徽标、名称及其它交互文案保持不动。
+      if (node.isConnected && isMarketDescription(node.parentElement) && normalize(node.nodeValue || '') === original) {
+        node.nodeValue = translated;
+        changed++;
+        if (window.__COPILOT_ZH_PATCH__) {
+          window.__COPILOT_ZH_PATCH__.autoTranslated++;
+          window.__COPILOT_ZH_PATCH__.changed = changed;
+        }
+      }
+    } catch (e) {
+      // 网络/CSP 限制时保留原文，不影响常规词典注入。
+      if (window.__COPILOT_ZH_PATCH__) window.__COPILOT_ZH_PATCH__.autoTranslateErrors++;
+    } finally {
+      autoTranslatePending.delete(node);
+    }
+  };
+  const scanMarketDescriptions = (root) => {
+    if (location.pathname !== '/extensions') return;
+    const cards = [];
+    if (root?.nodeType === 1 && root.matches?.('li p.line-clamp-3')) cards.push(root);
+    for (const el of root?.querySelectorAll?.('li p.line-clamp-3') || []) cards.push(el);
+    for (const el of cards) {
+      for (const node of el.childNodes) {
+        if (node.nodeType === 3) autoTranslateMarketDescription(node);
+      }
+    }
+  };
+
   const shouldSkip = (el) => {
     if (!el) return true;
     if (SKIP_TAGS.has(el.tagName)) return true;
@@ -1260,13 +1326,14 @@
 
   // 首次全量
   walk(document.body);
+  scanMarketDescriptions(document.body);
 
   // 动态内容监听
   const observer = new MutationObserver((records) => {
     for (const r of records) {
-      if (r.type === 'characterData') { translateTextNode(r.target); continue; }
-      for (const node of r.addedNodes) walk(node);
-      if (r.type === 'attributes' && r.target) translateAttrs(r.target);
+      if (r.type === 'characterData') { translateTextNode(r.target); scanMarketDescriptions(r.target.parentElement); continue; }
+      for (const node of r.addedNodes) { walk(node); scanMarketDescriptions(node); }
+      if (r.type === 'attributes' && r.target) { translateAttrs(r.target); scanMarketDescriptions(r.target); }
     }
   });
   observer.observe(document.body, {
@@ -1278,11 +1345,13 @@
   try { document.documentElement.lang = 'zh-CN'; } catch {}
 
   window.__COPILOT_ZH_PATCH__ = {
-    version: '1.0.0',
+    version: '1.1.0',
     changed,
+    autoTranslated: 0,
+    autoTranslateErrors: 0,
     beat() { this.last = Date.now(); },
     last: Date.now(),
-    stats() { return { version: this.version, changed: this.changed, last: this.last }; },
+    stats() { return { version: this.version, changed: this.changed, autoTranslated: this.autoTranslated, autoTranslateErrors: this.autoTranslateErrors, last: this.last }; },
     rescan() { changed = 0; walk(document.body); this.changed = changed; return changed; },
   };
 
