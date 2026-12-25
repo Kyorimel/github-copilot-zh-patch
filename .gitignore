@@ -1,0 +1,8 @@
+# 运行时数据（含本机配置、会话与日志，绝不入库）
+profile/
+home/
+logs/
+backup/
+cap/
+node_modules/
+*.log
