@@ -5,7 +5,7 @@ const { spawn, execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const { getFreePort, waitForTargets, connect, evaluate } = require('./cdp');
-const { readAppVersion, getPendingUpdate, markNotified, makeNoticeCommand } = require('./update-notice');
+const { readAppVersion, getPendingUpdate, markNotified, spawnNotice } = require('./update-notice');
 
 const ROOT = path.resolve(__dirname, '..');
 const LOG_DIR = path.join(ROOT, 'logs');
@@ -66,16 +66,19 @@ function isRunning() {
 function showUpdateNotice(pending) {
   if (!pending) return;
   try {
-    const child = spawn('powershell.exe', [
-      '-NoLogo', '-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden',
-      '-EncodedCommand', makeNoticeCommand(pending.currentVersion),
-    ], { detached: true, stdio: 'ignore', windowsHide: true });
-    child.once('spawn', () => {
-      markNotified(MANIFEST, pending);
-      log(`已显示版本更新提示，官方版本 ${pending.currentVersion}`);
-    });
+    const child = spawnNotice(pending.currentVersion);
     child.once('error', (e) => log('版本更新提示启动失败: ' + e.message));
     child.unref();
+    // 等 1.5 秒确认进程还活着（在等用户点确定）才记为已提示；提前退出就不记，下次启动会再弹
+    const timer = setTimeout(() => {
+      if (child.exitCode === null) {
+        markNotified(MANIFEST, pending);
+        log(`已显示版本更新提示，官方版本 ${pending.currentVersion}`);
+      } else {
+        log(`版本更新提示进程提前退出（code=${child.exitCode}），未记为已提示，下次启动会重试`);
+      }
+    }, 1500);
+    timer.unref();
   } catch (e) {
     log('版本更新提示启动失败: ' + e.message);
   }

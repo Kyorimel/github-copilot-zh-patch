@@ -1,6 +1,6 @@
 'use strict';
 
-const { execFileSync } = require('node:child_process');
+const { execFileSync, spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -66,4 +66,14 @@ function makeNoticeCommand(version) {
   );
 }
 
-module.exports = { readAppVersion, getPendingUpdate, markNotified, makeNoticeCommand };
+// 弹出版本更新提示。注意：不能传 detached —— Windows 上 detached 的 PowerShell 会立刻以
+// code 0 退出，弹窗根本不出现（1.8.0 时踩过这个坑）。非 detached 时子进程挂在启动器身上，
+// 启动器在客户端运行期间一直活着，弹窗也就一直在。
+function spawnNotice(version, spawnImpl = spawn) {
+  return spawnImpl('powershell.exe', [
+    '-NoLogo', '-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden',
+    '-EncodedCommand', makeNoticeCommand(version),
+  ], { stdio: 'ignore', windowsHide: true });
+}
+
+module.exports = { readAppVersion, getPendingUpdate, markNotified, makeNoticeCommand, spawnNotice };

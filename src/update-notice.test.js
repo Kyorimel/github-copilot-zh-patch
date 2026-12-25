@@ -10,6 +10,7 @@ const {
   getPendingUpdate,
   markNotified,
   makeNoticeCommand,
+  spawnNotice,
 } = require('./update-notice');
 
 const DEFAULT_APP = path.join(process.env.LOCALAPPDATA || '', 'Programs', 'GitHub Copilot', 'github.exe');
@@ -42,6 +43,20 @@ test('notice command contains the requested Chinese message and current version'
   const script = Buffer.from(makeNoticeCommand('1.7.0'), 'base64').toString('utf16le');
   assert.match(script, /软件版本已更新，某些翻译可能不生效/);
   assert.match(script, /1\.7\.0/);
+});
+
+test('notice popup is spawned without detached, so the dialog actually shows', () => {
+  let seen = null;
+  const fakeSpawn = (cmd, args, opts) => {
+    seen = { cmd, args, opts };
+    return { once() {}, unref() {} };
+  };
+  spawnNotice('1.8.0', fakeSpawn);
+  assert.equal(seen.cmd, 'powershell.exe');
+  assert.ok(!seen.opts.detached, 'detached PowerShell exits immediately and never shows the popup');
+  assert.equal(seen.opts.windowsHide, true);
+  const enc = seen.args[seen.args.indexOf('-EncodedCommand') + 1];
+  assert.match(Buffer.from(enc, 'base64').toString('utf16le'), /1\.8\.0/);
 });
 
 test('installed executable version can be read from Windows metadata', {
