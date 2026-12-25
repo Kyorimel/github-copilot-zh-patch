@@ -732,6 +732,122 @@
     'Loading history...': '正在加载历史记录…',
     'Steer this session…': '引导此会话…',
     'Stop, Escape': '停止，Escape',
+
+    // ── 自动化页（Personal / Shared / Dreaming 与新建对话框）──────────
+    'Personal': '个人',
+    'Shared': '共享',
+    'Dreaming': '梦境',
+    'New automation': '新建自动化',
+    'Set up automations': '设置自动化',
+    'Use agents to handle recurring work on a cadence you choose or triggered by events. You can start from scratch or turn an existing agent skill into an automation.':
+      '让智能体按你选择的周期、或由事件触发来处理重复性工作。你可以从零开始，也可以把已有的智能体技能变成自动化。',
+    'Automation goal': '自动化目标',
+    'Describe what this automation should do. Type / for skills…':
+      '描述这个自动化应该做什么。输入 / 选择技能…',
+    'The agent will help you design your automation in a chat.':
+      '智能体会在对话中帮你设计这个自动化。',
+    'Issue triage': '议题分诊',
+    'Daily': '每日',
+    'Review the latest GitHub issues and propose priorities and owners.':
+      '审阅最新的 GitHub 议题，并提出优先级和负责人建议。',
+    'Changelog draft': '更新日志草稿',
+    'Weekly': '每周',
+    'Summarize key merged PRs this week into a release-note draft.':
+      '把本周合并的关键 PR 汇总成一份发布说明草稿。',
+    'Repo audit': '仓库审计',
+    'Manual': '手动',
+    'Audit open PRs and identify blockers or risky changes.':
+      '审查未关闭的 PR，找出阻塞项或有风险的改动。',
+    'Telemetry review': '遥测审查',
+    'Review a PR for user-facing changes and suggest required telemetry events and properties.':
+      '审查 PR 中面向用户的改动，并建议所需的遥测事件和属性。',
+    'Performance improvements': '性能优化',
+    'Identify 10 performance improvements, then open a PR for the highest-impact, lowest-effort one.':
+      '找出 10 项性能优化点，然后针对影响最大、成本最低的一项提交 PR。',
+    'Accessibility audit': '无障碍审计',
+    'Review PRs merged yesterday and summarize any accessibility issues.':
+      '审查昨天合并的 PR，并汇总其中的无障碍问题。',
+    'Cost tips': '费用建议',
+    'Get personalized tips to reduce token usage and cost.':
+      '获取个性化建议，减少 token 用量和费用。',
+    'No dreaming activity yet.': '暂无梦境活动。',
+    'No dreaming activity yet': '暂无梦境活动',
+    'Managed by GitHub': '由 GitHub 管理',
+    'Copilot dreaming learns from your work curating memories for your personal account and selected repositories.':
+      'Copilot 梦境会从你的工作中学习，为你的个人账户和选定的仓库整理记忆。',
+    "When dreaming is on, recent runs for your account and for repositories you've added appear here.":
+      '开启梦境后，你的账户以及你添加的仓库最近的运行记录会显示在这里。',
+    'Manage personal memories': '管理个人记忆',
+    ', opens in a new browser tab': '，在新浏览器标签页中打开',
+    'Type': '类型',
+    'Only you can see this automation. AI credits are charged to your user. Actions taken on GitHub use your identity.':
+      '只有你能看到这个自动化。AI 额度计入你的用户。在 GitHub 上执行的操作使用你的身份。',
+    "Visible to everyone with access to this repository. AI credits are charged to the repository owner. Actions taken on GitHub use Copilot's identity.":
+      '对该仓库有访问权限的所有人都能看到。AI 额度计入仓库所有者。在 GitHub 上执行的操作使用 Copilot 的身份。',
+    'What do you want to automate?': '你想自动化什么？',
+    'Create manually': '手动创建',
+    'Start session': '开始会话',
+    'Search shared automations…': '搜索共享自动化…',
+    'Search personal automations…': '搜索个人自动化…',
+    'Search automations': '搜索自动化',
+    'Filter automations': '筛选自动化',
+    'Automation views': '自动化视图',
+
+    // ── 自定义（Customize）页静态标签 ──────────────────────────────
+    'Browse': '浏览',
+    'Installed': '已安装',
+    'Add': '添加',
+    'All types': '所有类型',
+    'Editor’s picks': '编辑精选',
+    'Standout ways to customize Copilot.': '出众的 Copilot 自定义方式。',
+    'Skill': '技能',
+    'Plugin': '插件',
+    'Enable': '启用',
+    'Verified by GitHub': 'GitHub 认证',
+    'Verified': '已认证',
+    'GitHub verified.': 'GitHub 认证。',
+    'Connect': '连接',
+    'Add canvas': '添加画布',
+    'Add server': '添加服务器',
+    'Add skill': '添加技能',
+    'Add plugin': '添加插件',
+    'All': '全部',
+    'Build': '构建',
+    'Review': '审查',
+    'Test': '测试',
+    'Ship': '发布',
+    'Monitor': '监控',
+    'Design': '设计',
+    'Knowledge': '知识',
+    'Data': '数据',
+    'Communication': '沟通',
+
+    // ── 其余页面零散文案（加载态 / 拉取请求 / 更多）──────────────────
+    'Loading resources from GitHub': '正在从 GitHub 加载资源',
+    'Loading dreaming activity': '正在加载梦境活动',
+    'Curates memories from your GitHub account.': '整理你 GitHub 账户中的记忆。',
+    'Curates repository guidance from recent work and learns repository-specific review guidance from pull requests.':
+      '根据近期工作整理仓库指南，并从拉取请求中学习该仓库专属的审查指南。',
+    'Runs': '运行记录',
+    'Recent activity from your dreaming automations.': '梦境自动化最近的运行记录。',
+    'Dreaming automations': '梦境自动化',
+    'Dreaming runs': '梦境运行记录',
+    'No GitHub repositories yet': '还没有 GitHub 仓库',
+    'Add a GitHub repository to see issues and pull requests here.':
+      '添加一个 GitHub 仓库，即可在这里查看议题和拉取请求。',
+    'Add GitHub repository': '添加 GitHub 仓库',
+    'Issues': '议题',
+    'Edit sidebar...': '编辑侧边栏…',
+
+    // ── 自定义页的无障碍标签 ──────────────────────────────────────
+    'Search MCP servers, plugins, skills and more…': '搜索 MCP 服务器、插件、技能等…',
+    'Customize sections': '自定义分区',
+    'Add extension': '添加扩展',
+    'Search integrations': '搜索集成',
+    'Previous featured cards': '上一组精选卡片',
+    'Next featured cards': '下一组精选卡片',
+    'Integration categories': '集成分类',
+    'Filter by type: All types': '按类型筛选：所有类型',
   };
 
   // ── 片段匹配表：React 常把「标签 + 值」拆成多个文本节点，需要按片段翻译 ──
@@ -828,6 +944,17 @@
     [/^(.+), project options$/, '$1，项目选项'],
     [/^(.+), model and reasoning, (.+)$/, '$1，模型与推理，$2'],
     [/^Session: (.+) AI credits, (.+)$/, '会话：$1 AI 点数，$2'],
+    [/^Released (\d{4}-\d{2}-\d{2}) \(UTC\)\. Marked New for seven days after release\.$/, '发布于 $1（UTC）。发布后七天内标记为新品。'],
+    [/^Released (.+) \(UTC\)\.$/, '发布于 $1（UTC）。'],
+    [/^MCP Servers ·\s+(.+)$/, 'MCP 服务器 · $1'],
+    [/^Enable: (.+)$/, '启用：$1'],
+    [/^Connect (.+)$/, '连接 $1'],
+    [/^Add canvas: (.+)$/, '添加画布：$1'],
+    [/^Add server: (.+)$/, '添加服务器：$1'],
+    [/^Add skill: (.+)$/, '添加技能：$1'],
+    [/^Add plugin: (.+)$/, '添加插件：$1'],
+    [/^(.+), view details$/, '$1，查看详情'],
+    [/^Filter by type: (.+)$/, '按类型筛选：$1'],
   ];
 
   const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'CODE', 'PRE', 'KBD', 'SAMP', 'VAR', 'TEXTAREA', 'INPUT', 'SVG', 'PATH']);
